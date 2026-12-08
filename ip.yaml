@@ -1,0 +1,62 @@
+name: pqc
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: pqc-xirang-bsv
+  display_name: PQC Lattice NTT Engine
+  summary: Modular polynomial NTT/INTT and pointwise butterfly engine for ML-KEM and ML-DSA post-quantum cryptography.
+  category: security
+  subcategories:
+  - pqc
+  - ntt
+  ip_family: pqc
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  points:
+    type: int
+    default: 16
+    range: [8, 32]
+features:
+  scheme:
+    type: choice
+    values: [mlkem, mldsa]
+    default: mlkem
+    desc: Lattice modulus q profile (3329 or 8380417)
+test:
+  unused:
+  - bank_a_wr_wr
+  - bank_a_wr_wr_val
+  - bank_b_wr_wr
+  - bank_b_wr_wr_val
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - points: 8
+    scheme: mldsa
+  - points: 16
+    scheme: mlkem
+emit:
+- kind: bsv
+  package: Pqc
+  module: mkPqc
+  config_type: PqcCfg
+  interface: PqcIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
