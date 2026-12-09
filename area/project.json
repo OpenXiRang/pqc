@@ -5,8 +5,8 @@
   "design_name": "pqc",
   "description": "",
   "root_path": "/tmp/syn",
-  "created_at": "2026-12-08T17:39:34.629404+00:00",
-  "updated_at": "2026-12-08T17:39:34.629404+00:00",
+  "created_at": "2026-12-09T04:17:46.686708+00:00",
+  "updated_at": "2026-12-09T04:17:46.686708+00:00",
   "base_design": {
     "pdk": "ics55",
     "pdk_root": "/home/runner/.local/share/ecc/pdks/icsprout55/v1.10.102",
@@ -44,8 +44,8 @@
       "start_step": "Synth",
       "end_step": "Synth",
       "status": "success",
-      "created_at": "2026-12-08T17:39:34.629404+00:00",
-      "updated_at": "2026-12-08T17:59:58.036205+00:00",
+      "created_at": "2026-12-09T04:17:46.686708+00:00",
+      "updated_at": "2026-12-09T04:38:12.861953+00:00",
       "parameter_patch": {},
       "metrics_summary": {},
       "step_metrics": {}
